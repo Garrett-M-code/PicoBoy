@@ -23,7 +23,7 @@
 #include "hal/gpio.h"
 #include "dvrs/pins.h"
 
-void spi_initialize(unit gpio, bool value) {
-    gpio_pull(gpio, value);
+void gpio_state(uint gpio, bool value) {
+    gpio_put(gpio, value);
 }
 

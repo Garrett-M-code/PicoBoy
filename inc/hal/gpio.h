@@ -29,6 +29,9 @@
 *
 * HAL for switching the GPIO state of a pin
 *
+* @param gpio       The GPIO pin to be referenced
+* @param value      The state to switch the pin to (0 or 1)
+*
 */
 void gpio_state(uint gpio, bool value);
 
