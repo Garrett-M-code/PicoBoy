@@ -31,6 +31,7 @@ add_executable(picoboy
 
 #    src/hal/i2c.c
     src/hal/spi.c
+    src/hal/gpio.c
 
 #    src/emu/gb/main.c
 #    src/emu/gb/apu.c
@@ -51,7 +52,7 @@ target_include_directories(picoboy PRIVATE
 )
 
 # Add pico_stdlib library which aggregates commonly used features
-target_link_libraries(picoboy PRIVATE pico_stdlib hardware_spi hardware_dma)
+target_link_libraries(picoboy PRIVATE pico_stdlib hardware_spi hardware_dma hardware_gpio)
 
 # create map/bin/hex/uf2 file in addition to ELF.
 pico_add_extra_outputs(picoboy)
