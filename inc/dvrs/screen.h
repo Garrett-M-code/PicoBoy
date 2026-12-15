@@ -19,6 +19,7 @@
 
 #include <stdio.h>
 #include "pico/stdlib.h"
+#include "dvrs/ili9341.h"
 #include "hal/pins.h"
 #include "hal/spi.h"
 #include "hal/gpio.h"

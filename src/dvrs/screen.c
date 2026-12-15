@@ -22,6 +22,7 @@
 #include "hal/pins.h"
 #include "hal/spi.h"
 #include "hal/gpio.h"
+#include "dvrs/ili9341.h"
 #include "dvrs/screen.h"
 
 void set_address_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1) {
@@ -35,7 +36,7 @@ void set_address_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1) {
     data[1] = x0 & 0xFF;
     data[2] = x1 >> 8;
     data[3] = x1 & 0xFF;
-    spi_write_cmd(spi1, (uint8_t) 0x2A, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_COLUMN_ADDRESS_SET, SCREEN_CS);
     spi_write_data(data, 4);
 
     // Row Range
@@ -43,13 +44,13 @@ void set_address_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1) {
     data[1] = y0 & 0xFF;
     data[2] = y1 >> 8;
     data[3] = y1 & 0xFF;
-    spi_write_cmd(spi1, (uint8_t) 0x2B, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_PAGE_ADDRESS_SET, SCREEN_CS);
     spi_write_data(data, 4);   
 }
 
 void init_display() {
-    uint8_t rgb565 = 0x55;
-    uint8_t orientation = 0x4B;
+    uint8_t rgb565 = ILI9341_PARAM_1_SOFT_START_CONTROL_BITS;
+    uint8_t orientation = ILI9341_PARAM_1_ROTATE_90;
 
     // Hardware Reset
     gpio_state(SCREEN_RESET, 0);
@@ -57,25 +58,25 @@ void init_display() {
     gpio_state(SCREEN_RESET, 1);
 
     // Software Reset
-    spi_write_cmd(spi1, (uint8_t) 0x01, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_SOFTWARE_RESET, SCREEN_CS);
     sleep_ms(5);
     
     // Sleep Out Command
-    spi_write_cmd(spi1, (uint8_t) 0x11, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_SLEEP_OUT, SCREEN_CS);
     sleep_ms(120);
    
     // Define Pixel Format (RGB565)
-    spi_write_cmd(spi1, (uint8_t) 0x3A, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_PIXEL_FORMAT_SET, SCREEN_CS);
     spi_write_data(&rgb565, 1);
 
     // Define Orientation
-    spi_write_cmd(spi1, (uint8_t) 0x36, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_MEMORY_ACCESS_CONTROL, SCREEN_CS);
     spi_write_data(&orientation, 1);
 
     // Normal Display Mode On
-    spi_write_cmd(spi1, (uint8_t) 0x13, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_NORMAL_DISPLAY_MODE_ON, SCREEN_CS);
     // Display On
-    spi_write_cmd(spi1, (uint8_t) 0x29, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_DISPLAY_ON, SCREEN_CS);
     sleep_ms(5);
 }
 
@@ -86,7 +87,7 @@ void draw_pixel(uint16_t x, uint16_t y, uint16_t rgb565) {
     };
 
     set_address_window(x, y, x, y);
-    spi_write_cmd(spi1, (uint8_t) 0x2C, SCREEN_CS);
+    spi_write_cmd(spi1, (uint8_t) ILI9341_CMD_MEMORY_WRITE, SCREEN_CS);
     spi_write_data(pixel, 2);
 }
 
