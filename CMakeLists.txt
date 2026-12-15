@@ -12,19 +12,47 @@ set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type")
 # note: this must happen before project()
 include(pico_sdk_import.cmake)
 
-project(my_project)
+project(picoboy)
 
 # initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
 # rest of your project
 
-add_executable(hello_world
-    hello_world.c
+add_executable(picoboy
+    src/emu/menu/main.c
+#    src/emu/menu/menu.c
+#    src/emu/menu/pause.c
+
+    src/dvrs/main.c
+    src/dvrs/screen.c
+#    src/dvrs/sound.c
+#    src/dvrs/storage.c
+
+#    src/hal/i2c.c
+    src/hal/spi.c
+
+#    src/emu/gb/main.c
+#    src/emu/gb/apu.c
+#    src/emu/gb/cpu.c
+#    src/emu/gb/ppu.c
+#    src/emu/gb/rom.c
+
+#    src/emu/nes/main.c
+#    src/emu/nes/apu.c
+#    src/emu/nes/cpu.c
+#    src/emu/nes/ppu.c
+#    src/emu/nes/rom.c
+
+)
+
+target_include_directories(picoboy PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/inc
 )
 
 # Add pico_stdlib library which aggregates commonly used features
-target_link_libraries(hello_world pico_stdlib)
+target_link_libraries(picoboy PRIVATE pico_stdlib hardware_spi hardware_dma)
 
 # create map/bin/hex/uf2 file in addition to ELF.
-pico_add_extra_outputs(hello_world)
+pico_add_extra_outputs(picoboy)
+
