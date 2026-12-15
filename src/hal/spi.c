@@ -21,6 +21,7 @@
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
 #include "hardware/dma.h"
+#include "hardware/gpio.h"
 #include "hal/spi.h"
 #include "dvrs/pins.h"
 
@@ -29,12 +30,9 @@ static int tx_dma_channel;
 void spi_initialize() {
     // SPI1 is the Screen
     spi_init(spi1, 10000000); //10 MHz
-    spi_set_format(spi1, 16, SPI_CPOL_1, SPI_CPHA_1, SPI_MSB_FIRST);
 
     // SPI0 is the SD Card 
     spi_init(spi0, 1000000); //1 MHz 
-    spi_set_format(spi0, 16, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
-
 
     /*********
     * Screen *
@@ -67,12 +65,6 @@ void spi_initialize() {
     }
 
     tx_dma_channel = dma_claim_unused_channel(true);
-    dma_channel_config config = dma_channel_get_default_config(tx_dma_channel);
-
-    channel_config_set_transfer_data_size(&config, DMA_SIZE_16);
-    channel_config_set_read_increment(&config, true);
-    channel_config_set_write_increment(&config, false);
-    channel_config_set_dreq(&config, spi_get_dreq(spi1, true));
 
     /**********
     * SD Card *
@@ -87,24 +79,28 @@ void spi_initialize() {
 
 }
 
-int spi_write_cmd(spi_inst_t *spi, const uint16_t *src, size_t len) {
-    if (spi_write16_blocking(spi, src, len) == len) {
+int spi_write_cmd(spi_inst_t *spi, const uint8_t src, uint pins) {
+    gpio_put(pins, 0);
+    if (spi_write_blocking(spi, &src, 1) == 1) {
+        gpio_put(pins, 1);
         return 0;
     } else {
+        gpio_put(pins, 1);
         printf("Failed to write to SPI. Device may be busy.");
         return 1;
     }
 }
 
-void spi_write_data(uint16_t *src, const uint count) {
+void spi_write_data(uint8_t *src, const uint count) {
     dma_channel_config config = dma_channel_get_default_config(tx_dma_channel);
 
-    channel_config_set_transfer_data_size(&config, DMA_SIZE_16);
+    channel_config_set_transfer_data_size(&config, DMA_SIZE_8);
     channel_config_set_read_increment(&config, true);
     channel_config_set_write_increment(&config, false);
     channel_config_set_dreq(&config, spi_get_dreq(spi1, true));
 
     gpio_put(SCREEN_CS, 0);
+    gpio_put(SCREEN_DC, 1);
 
     dma_channel_configure(
         tx_dma_channel,
@@ -126,7 +122,8 @@ void spi_write_data(uint16_t *src, const uint count) {
     while (spi_is_readable(spi1)) {
         (void) spi_get_hw(spi1)->dr;
     }
-
+    
+    gpio_put(SCREEN_DC, 0);
     gpio_put(SCREEN_CS, 1);
     dma_channel_unclaim(tx_dma_channel);
 

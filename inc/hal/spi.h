@@ -38,24 +38,24 @@ void spi_initialize();
 * HAL for writing a command over SPI to a device.
 *
 * @param *spi       The pointer to the SPI interface (spi0 or spi1)
-* @param *src       The pointer to the data (command) being sent
-* @param len        The length of the command being send
+* @param src        The data (command) being sent
+* @param pins       The CS pin used and needed to be able to send data
 *
 * @returns          0 if worked properly, -1 if an error occured
 *
 */
-int spi_write_cmd(spi_inst_t *spi, const uint16_t *src, size_t len);
+int spi_write_cmd(spi_inst_t *spi, const uint8_t src, uint pins);
 
 /*
 *
 * HAL for sending data over DMA instead of general SPI.
-* This function is intended for use using spi0 for the screen.
+* This function is intended for use using spi1 for the screen.
 *
 * @param *src       The pointer to the data being sent
 * @param count      The amount of data meant to be sent 
 *
 */
-void spi_write_date(uint16_t * src, const uint count);
+void spi_write_data(uint8_t *src, const uint count);
 
 /*
 *
