@@ -27,13 +27,13 @@
 static int tx_dma_channel;
 
 void spi_initialize() {
-    // SPI0 is the Screen
-    spi_init(spi0, 10000000); //10 MHz
-    spi_set_format(spi0, 16, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
+    // SPI1 is the Screen
+    spi_init(spi1, 10000000); //10 MHz
+    spi_set_format(spi1, 16, SPI_CPOL_1, SPI_CPHA_1, SPI_MSB_FIRST);
 
-    // SPI1 is the SD Card 
-    spi_init(spi1, 1000000); //1 MHz 
-    spi_set_format(spi1, 16, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
+    // SPI0 is the SD Card 
+    spi_init(spi0, 1000000); //1 MHz 
+    spi_set_format(spi0, 16, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
 
 
     /*********
@@ -49,7 +49,7 @@ void spi_initialize() {
  
     gpio_init(SCREEN_DC);
     gpio_set_dir(SCREEN_DC, GPIO_OUT);
-    gpio_put(SCREEN_DC, 1); // TODO: Fix this
+    gpio_put(SCREEN_DC, 0); // TODO: Fix this
     
     gpio_init(SCREEN_LED);
     gpio_set_dir(SCREEN_LED, GPIO_OUT);
@@ -62,8 +62,8 @@ void spi_initialize() {
     // DMA Configuration for Screen
 
     // Get rid of and recieved data
-    while(spi_is_readable(spi0)) {
-        (void) spi_get_hw(spi0)->dr;
+    while(spi_is_readable(spi1)) {
+        (void) spi_get_hw(spi1)->dr;
     }
 
     tx_dma_channel = dma_claim_unused_channel(true);
@@ -72,7 +72,7 @@ void spi_initialize() {
     channel_config_set_transfer_data_size(&config, DMA_SIZE_16);
     channel_config_set_read_increment(&config, true);
     channel_config_set_write_increment(&config, false);
-    channel_config_set_dreq(&config, spi_get_dreq(spi0, true));
+    channel_config_set_dreq(&config, spi_get_dreq(spi1, true));
 
     /**********
     * SD Card *
@@ -102,14 +102,14 @@ void spi_write_data(uint16_t *src, const uint count) {
     channel_config_set_transfer_data_size(&config, DMA_SIZE_16);
     channel_config_set_read_increment(&config, true);
     channel_config_set_write_increment(&config, false);
-    channel_config_set_dreq(&config, spi_get_dreq(spi0, true));
+    channel_config_set_dreq(&config, spi_get_dreq(spi1, true));
 
     gpio_put(SCREEN_CS, 0);
 
     dma_channel_configure(
         tx_dma_channel,
         &config, 
-        &spi_get_hw(spi0)->dr,
+        &spi_get_hw(spi1)->dr,
         src,
         count,
         true
@@ -118,13 +118,13 @@ void spi_write_data(uint16_t *src, const uint count) {
     dma_channel_wait_for_finish_blocking(tx_dma_channel);
 
     // DMA finishing means the last value was queued. Wait and check.
-    while (spi_is_busy(spi0)) {
+    while (spi_is_busy(spi1)) {
         tight_loop_contents();
     }
 
     // Discarding recieved Data
-    while (spi_is_readable(spi0)) {
-        (void) spi_get_hw(spi0)->dr;
+    while (spi_is_readable(spi1)) {
+        (void) spi_get_hw(spi1)->dr;
     }
 
     gpio_put(SCREEN_CS, 1);
