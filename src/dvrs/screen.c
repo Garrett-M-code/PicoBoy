@@ -19,11 +19,27 @@
 
 #include <stdio.h>
 #include "pico/stdlib.h"
-#include "pins.h"
+#include "dvrs/pins.h"
+#include "dvrs/screen.h"
+#include "hal/spi.h"
 
-int main() {
-    setup_default_uart();
-    printf("Hello, world!\n");
-    return 0;
+int set_address_window() {
+	return 0;
+}
+
+int init_display() {
+	return 0;
+}
+
+int draw_pixel() {
+	return 0;
+}
+
+int draw_line() {
+	return 0;
+}
+
+int fill_rect() {
+	return 0;
 }
 
