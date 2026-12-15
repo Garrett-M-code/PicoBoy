@@ -30,6 +30,10 @@ void init_systems() {
     printf("Starting System Initialization...");
 
     spi_initialize();
+    printf("SPI Init Done");
+
+    init_display();
+    printf("Screen Init Done");
 
     printf("Finished System Initialization...");
 }
