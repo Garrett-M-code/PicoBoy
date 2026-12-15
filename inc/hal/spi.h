@@ -21,7 +21,7 @@
 #include "hardware/spi.h"
 #include "pico/stdlib.h"
 #include "hardware/dma.h"
-#include "dvrs/pins.h"
+#include "hal/pins.h"
 
 #ifndef SPI_H
 #define SPI_H

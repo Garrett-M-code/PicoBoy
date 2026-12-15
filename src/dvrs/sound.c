@@ -19,7 +19,7 @@
 
 #include <stdio.h>
 #include "pico/stdlib.h"
-#include "pins.h"
+#include "hal/pins.h"
 
 int main() {
     setup_default_uart();

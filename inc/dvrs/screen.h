@@ -19,17 +19,18 @@
 
 #include <stdio.h>
 #include "pico/stdlib.h"
-#include "dvrs/pins.h"
+#include "hal/pins.h"
 #include "hal/spi.h"
+#include "hal/gpio.h"
 
 #ifndef SCREEN_H
 #define SCREEN_H
 
-int set_address_window();
+void set_address_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1);
 
-int init_display();
+void init_display();
 
-int draw_pixel();
+void draw_pixel(uint16_t x, uint16_t y, uint16_t rgb565);
 
 int draw_line();
 

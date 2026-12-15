@@ -23,7 +23,7 @@
 #include "hardware/dma.h"
 #include "hardware/gpio.h"
 #include "hal/spi.h"
-#include "dvrs/pins.h"
+#include "hal/pins.h"
 
 static int tx_dma_channel;
 

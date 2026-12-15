@@ -21,7 +21,7 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include "hal/gpio.h"
-#include "dvrs/pins.h"
+#include "hal/pins.h"
 
 void gpio_state(uint gpio, bool value) {
     gpio_put(gpio, value);

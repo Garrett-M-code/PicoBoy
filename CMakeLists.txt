@@ -20,9 +20,9 @@ pico_sdk_init()
 # rest of your project
 
 add_executable(picoboy
-    src/emu/menu/main.c
-#    src/emu/menu/menu.c
-#    src/emu/menu/pause.c
+    src/menu/main.c
+#    src/menu/menu.c
+#    src/menu/pause.c
 
     src/dvrs/main.c
     src/dvrs/screen.c

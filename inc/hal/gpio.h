@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include "hardware/gpio.h"
 #include "pico/stdlib.h"
-#include "dvrs/pins.h"
+#include "hal/pins.h"
 
 #ifndef GPIO_H
 #define GPIO_H

@@ -19,20 +19,75 @@
 
 #include <stdio.h>
 #include "pico/stdlib.h"
-#include "dvrs/pins.h"
-#include "dvrs/screen.h"
+#include "hal/pins.h"
 #include "hal/spi.h"
+#include "hal/gpio.h"
+#include "dvrs/screen.h"
 
-int set_address_window() {
-	return 0;
+void set_address_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1) {
+    // Sets the Data bit low (not accepting data)
+    gpio_state(SCREEN_DC, 0);
+
+    uint8_t data[4];
+
+    // Collumn Range
+    data[0] = x0 >> 8;
+    data[1] = x0 & 0xFF;
+    data[2] = x1 >> 8;
+    data[3] = x1 & 0xFF;
+    spi_write_cmd(spi1, (uint8_t) 0x2A, SCREEN_CS);
+    spi_write_data(data, 4);
+
+    // Row Range
+    data[0] = y0 >> 8;
+    data[1] = y0 & 0xFF;
+    data[2] = y1 >> 8;
+    data[3] = y1 & 0xFF;
+    spi_write_cmd(spi1, (uint8_t) 0x2B, SCREEN_CS);
+    spi_write_data(data, 4);   
 }
 
-int init_display() {
-	return 0;
+void init_display() {
+    uint8_t rgb565 = 0x55;
+    uint8_t orientation = 0x4B;
+
+    // Hardware Reset
+    gpio_state(SCREEN_RESET, 0);
+    sleep_ms(10);
+    gpio_state(SCREEN_RESET, 1);
+
+    // Software Reset
+    spi_write_cmd(spi1, (uint8_t) 0x01, SCREEN_CS);
+    sleep_ms(5);
+    
+    // Sleep Out Command
+    spi_write_cmd(spi1, (uint8_t) 0x11, SCREEN_CS);
+    sleep_ms(120);
+   
+    // Define Pixel Format (RGB565)
+    spi_write_cmd(spi1, (uint8_t) 0x3A, SCREEN_CS);
+    spi_write_data(&rgb565, 1);
+
+    // Define Orientation
+    spi_write_cmd(spi1, (uint8_t) 0x36, SCREEN_CS);
+    spi_write_data(&orientation, 1);
+
+    // Normal Display Mode On
+    spi_write_cmd(spi1, (uint8_t) 0x13, SCREEN_CS);
+    // Display On
+    spi_write_cmd(spi1, (uint8_t) 0x29, SCREEN_CS);
+    sleep_ms(5);
 }
 
-int draw_pixel() {
-	return 0;
+void draw_pixel(uint16_t x, uint16_t y, uint16_t rgb565) {
+    uint8_t pixel[2] = {
+        (uint8_t) (rgb565 >> 8),
+        (uint8_t) (rgb565 & 0xFF)
+    };
+
+    set_address_window(x, y, x, y);
+    spi_write_cmd(spi1, (uint8_t) 0x2C, SCREEN_CS);
+    spi_write_data(pixel, 2);
 }
 
 int draw_line() {
