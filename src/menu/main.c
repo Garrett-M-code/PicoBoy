@@ -18,13 +18,14 @@
 */
 
 #include <stdio.h>
-#include "pico/stdlib.h"
 #include "dvrs/main.h"
+#include "hal/debug.h"
 
 int main() {
-    stdio_init_all();
-    printf("Hello, world!\n");
-    printf("Loading the drivers!");
+    debug_init();
+
+    debug_printf("Hello, world!\n");
+    debug_printf("Loading the drivers!");
 
     init_systems();
 

@@ -18,11 +18,11 @@
 */
 
 #include <stdio.h>
-#include "pico/stdlib.h"
 #include "dvrs/screen.h"
 #include "dvrs/sound.h"
 #include "dvrs/storage.h"
 #include "hal/spi.h"
+#include "hal/debug.h"
 
 #ifndef MAIN_DRIVERS_H
 #define MAIN_DRIVERS_H

@@ -18,28 +18,27 @@
 */
 
 #include <stdio.h>
-#include "pico/stdlib.h"
 #include "dvrs/main.h"
 #include "dvrs/screen.h"
 #include "dvrs/sound.h"
 #include "dvrs/storage.h"
 #include "hal/spi.h"
+#include "hald/debug.h"
 
 void init_systems() {
-    stdio_init_all();
-    printf("Starting System Initialization...");
+    debug_printf("Starting System Initialization...");
 
     spi_initialize();
-    printf("SPI Init Done");
+    debug_printf("SPI Init Done");
 
     init_display();
-    printf("Screen Init Done");
+    debug_printf("Screen Init Done");
 
-    printf("Finished System Initialization...");
+    debug_printf("Finished System Initialization...");
 }
 
 void deinit_systems() {
     spi_deinitialize();
-    printf("All systems are deinitialized...");
+    debug_printf("All systems are deinitialized...");
 }
 
