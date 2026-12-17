@@ -1,0 +1,62 @@
+;
+;    A PIO for I2S communication protocol on the Pi Pico
+;    Copyright (C) 2026  Garrett Moore
+;
+;    This program is free software: you can redistribute it and/or modify
+;    it under the terms of the GNU General Public License as published by
+;    the Free Software Foundation, either version 3 of the License, or
+;    (at your option) any later version.
+;
+;    This program is distributed in the hope that it will be useful,
+;    but WITHOUT ANY WARRANTY; without even the implied warranty of
+;    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;    GNU General Public License for more details.
+;
+;    You should have received a copy of the GNU General Public License
+;    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+;
+;
+
+
+.pio_version 0
+
+.program i2s_tx
+.side_set 2
+
+; Side-set pin 19: BCLK
+; Side-set pin 20: LRCLK
+; OUT pin is DIN
+
+.wrap_target
+    ; Fetch left-channel word. LRCLK set low.
+    pull block      side 0b00
+    set x, 15       side 0b00
+
+left_bits:
+    out pins, 1     side 0b00
+    jmp x-- left_bits side 0b00
+
+    ; Get the right sample while LRCLK is still low.
+    pull block      side 0b00
+    set x, 15       side 0b00
+
+    ; Change LRCLK and allow one BCLK before sending right MSB
+    nop             side 0b10
+    nop             side 0b11
+
+right_bits:
+    out pins, 1     side 0b10
+    jmp x-- right_bits side 0b11
+
+    ; Get the next left sample while its still high
+    pull block      side 0b11
+    set x, 15       side 0b11
+
+    ; Change LRCLK, then allow one BCLK
+    nop             side 0b00
+    nop             side 0b01
+
+    ; Continue with next left sample
+    jmp wrap_target side 0b00
+
+.wrap

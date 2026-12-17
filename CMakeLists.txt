@@ -20,33 +20,35 @@ pico_sdk_init()
 # rest of your project
 
 add_executable(picoboy
-    src/menu/main.c
-#    src/menu/menu.c
-#    src/menu/pause.c
+    ${CMAKE_CURRENT_LIST_DIR}/src/menu/main.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/menu/menu.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/menu/pause.c
 
-    src/dvrs/main.c
-    src/dvrs/screen.c
-#    src/dvrs/sound.c
-#    src/dvrs/storage.c
+    ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/main.c
+    ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/screen.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/sound.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/storage.c
 
-#    src/hal/i2c.c
-    src/hal/spi.c
-    src/hal/gpio.c
-    src/hal/debug.c
+    ${CMAKE_CURRENT_LIST_DIR}/src/hal/i2s.c
+    ${CMAKE_CURRENT_LIST_DIR}/src/hal/spi.c
+    ${CMAKE_CURRENT_LIST_DIR}/src/hal/gpio.c
+    ${CMAKE_CURRENT_LIST_DIR}/src/hal/debug.c
 
-#    src/emu/gb/main.c
-#    src/emu/gb/apu.c
-#    src/emu/gb/cpu.c
-#    src/emu/gb/ppu.c
-#    src/emu/gb/rom.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/gb/main.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/gb/apu.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/gb/cpu.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/gb/ppu.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/gb/rom.c
 
-#    src/emu/nes/main.c
-#    src/emu/nes/apu.c
-#    src/emu/nes/cpu.c
-#    src/emu/nes/ppu.c
-#    src/emu/nes/rom.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/nes/main.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/nes/apu.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/nes/cpu.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/nes/ppu.c
+#    ${CMAKE_CURRENT_LIST_DIR}/src/emu/nes/rom.c
 
 )
+
+pico_generate_pio_header(picoboy ${CMAKE_CURRENT_LIST_DIR}/src/hal/i2s_tx.pio)
 
 target_include_directories(picoboy PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/inc
@@ -58,6 +60,7 @@ target_link_libraries(picoboy PRIVATE
     hardware_spi 
     hardware_dma 
     hardware_gpio
+    hardware_pio
 )
 
 # Adding communication over USB instead of UART
