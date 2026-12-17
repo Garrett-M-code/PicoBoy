@@ -37,14 +37,14 @@ void spi_initialize();
 *
 * HAL for writing a command over SPI to a device.
 *
-* @param *spi       The pointer to the SPI interface (spi0 or spi1)
+* @param spi        The SPI interface to send the command on
 * @param src        The data (command) being sent
 * @param pins       The CS pin used and needed to be able to send data
 *
 * @returns          0 if worked properly, -1 if an error occured
 *
 */
-int spi_write_cmd(spi_inst_t *spi, const uint8_t src, uint pins);
+int spi_write_cmd(spi_inst_t * spi, const uint8_t src, uint pins);
 
 /*
 *

@@ -47,15 +47,15 @@ void spi_initialize() {
  
     gpio_init(SCREEN_DC);
     gpio_set_dir(SCREEN_DC, GPIO_OUT);
-    gpio_put(SCREEN_DC, 0); // TODO: Fix this
+    gpio_put(SCREEN_DC, 0); 
     
     gpio_init(SCREEN_LED);
     gpio_set_dir(SCREEN_LED, GPIO_OUT);
-    gpio_put(SCREEN_LED, 1); // TODO: Fix this
+    gpio_put(SCREEN_LED, 1);
 
     gpio_init(SCREEN_RESET);
     gpio_set_dir(SCREEN_RESET, GPIO_OUT);
-    gpio_put(SCREEN_RESET, 1); // TODO: Fix this
+    gpio_put(SCREEN_RESET, 1);
   
     // DMA Configuration for Screen
 
@@ -83,10 +83,11 @@ int spi_write_cmd(spi_inst_t *spi, const uint8_t src, uint pins) {
     gpio_put(pins, 0);
     if (spi_write_blocking(spi, &src, 1) == 1) {
         gpio_put(pins, 1);
+        printf("\n[SPI]: Command Sent Successfully");
         return 0;
     } else {
         gpio_put(pins, 1);
-        printf("Failed to write to SPI. Device may be busy.");
+        printf("\n[SPI]: Failed to write to SPI. Device may be busy.");
         return 1;
     }
 }
@@ -122,19 +123,19 @@ void spi_write_data(uint8_t *src, const uint count) {
     while (spi_is_readable(spi1)) {
         (void) spi_get_hw(spi1)->dr;
     }
-    
+
     gpio_put(SCREEN_DC, 0);
     gpio_put(SCREEN_CS, 1);
-    dma_channel_unclaim(tx_dma_channel);
 
-    while (true) {
-        tight_loop_contents();
-    }
+    printf("\n[SPI]: Data Sent Successfully");
 }
 
 void spi_deinitialize() {
+    dma_channel_unclaim(tx_dma_channel);
     spi_deinit(spi0);
     spi_deinit(spi1);
+
+    printf("\n[SPI]: Successfully Deinitialized");
 }
 
 

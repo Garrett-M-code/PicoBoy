@@ -23,6 +23,11 @@
 
 void debug_init() {
     stdio_init_all();
+
+    sleep_ms(10000);
+
+    printf("\n\n");
+    printf("\n[DEBUG]: Debug Initialized");
 }
 
 void debug_printf(const char * statement) {

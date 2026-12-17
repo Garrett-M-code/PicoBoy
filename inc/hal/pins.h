@@ -22,13 +22,13 @@
 #ifndef PINS_SCREEN_H
 #define PINS_SCREEN_H
 
-#define SCREEN_CS       0
-#define SCREEN_MOSI     0
-#define SCREEN_MISO     0
-#define SCREEN_CLK      0
-#define SCREEN_DC       0
-#define SCREEN_RESET    0
-#define SCREEN_LED      0
+#define SCREEN_CS       13
+#define SCREEN_MOSI     11
+#define SCREEN_MISO     12
+#define SCREEN_CLK      10
+#define SCREEN_DC       8
+#define SCREEN_RESET    9
+#define SCREEN_LED      7
 
 #endif
 
@@ -37,10 +37,10 @@
 #ifndef PINS_SD_H
 #define PINS_SD_H
 
-#define SD_CS       0
-#define SD_MOSI     0
-#define SD_CLK      0
-#define SD_MISO     0
+#define SD_CS       5
+#define SD_MOSI     3
+#define SD_CLK      2
+#define SD_MISO     4
 
 #endif
 
@@ -80,8 +80,6 @@
 #define D_RIGHT_BTN 0
 #define A_BTN       0
 #define B_BTN       0
-#define X_BTN       0
-#define Y_BTN       0
 #define START_BTN   0
 #define SELECT_BTN  0
 #define MENU_BTN    0

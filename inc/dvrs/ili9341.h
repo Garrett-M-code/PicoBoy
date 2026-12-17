@@ -21,6 +21,9 @@
 #ifndef ILI9341_H
 #define ILI9341_H
 
+#define ILI9341_SCREEN_WIDTH                                   240
+#define ILI9341_SCREEN_HEIGHT                                  320
+
 // Commands
 
 #define ILI9341_CMD_NO_OPERATION                               0x00

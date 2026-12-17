@@ -23,22 +23,90 @@
 #include "dvrs/sound.h"
 #include "dvrs/storage.h"
 #include "hal/spi.h"
-#include "hald/debug.h"
+#include "hal/debug.h"
 
 void init_systems() {
-    debug_printf("Starting System Initialization...");
+    debug_printf("\n[DRIVER]: Starting System Initialization");
 
     spi_initialize();
-    debug_printf("SPI Init Done");
+    debug_printf("\n[DRIVER]: SPI Init Done");
 
     init_display();
-    debug_printf("Screen Init Done");
+    debug_printf("\n[DRIVER]: Screen Init Done");
 
-    debug_printf("Finished System Initialization...");
+    debug_printf("\n[DRIVER]: Finished System Initialization");
 }
 
 void deinit_systems() {
     spi_deinitialize();
-    debug_printf("All systems are deinitialized...");
+    debug_printf("\n[DRIVER]: All systems are deinitialized");
+}
+
+void test_screen_draw_pixel() {
+    const uint16_t width = 80;
+    const uint16_t height = 60;
+
+    const uint16_t x0 = (240 - width) / 2;
+    const uint16_t y0 = (320 - height) / 2;
+
+    bool flag = false;
+
+    for (uint16_t y = y0; y < y0 + height; ++y) {
+        for (uint16_t x = x0; x < x0 + width; ++x) {
+            flag = flag || draw_pixel(x, y, 0x0000);
+        }
+    }
+
+    debug_printf("\n");
+
+    if (!flag) {
+        debug_printf("\n[DRIVER]: Pixel was printed successfully");
+    } else {
+        debug_printf("\n[DRIVER]: Drawing Pixel Test Failed");
+    }
+
+    debug_printf("\n");
+}
+
+void test_screen_draw_line() {
+    const uint16_t rgb565 = 0x0000;
+    const uint16_t thickness = 10;
+
+    bool flag = 0;
+
+    flag = flag || draw_line(90, 140, 90, 200, rgb565, thickness);
+    flag = flag || draw_line(90, 140, 170, 140, rgb565, thickness);
+    flag = flag || draw_line(90, 140, 170, 200, rgb565, thickness);
+    flag = flag || draw_line(170, 200, 90, 90, rgb565, thickness);
+   
+    debug_printf("\n");
+
+    if (!flag) {
+        debug_printf("\n[DRIVER]: Printing Lines Test Success");
+    } else {
+        debug_printf("\n[DRIVER]: Printing Lines Test Failed");
+    }
+
+    debug_printf("\n");
+
+}
+
+void test_screen_draw_rect() {
+    const uint16_t x0 = 90; 
+    const uint16_t y0 = 140;
+    const uint16_t x1 = 170;
+    const uint16_t y1 = 200;
+
+    const uint16_t rgb565 = 0xFCC0;
+    
+    debug_printf("\n");
+
+    if (!fill_rect(x0, y0, x1, y1, rgb565)) {
+        debug_printf("\n[DRIVER]: Rectangle was printed successfully");
+    } else {
+        debug_printf("\n[DRIVER]: Printing Rectangle Test Failed");
+    }
+
+    debug_printf("\n");
 }
 

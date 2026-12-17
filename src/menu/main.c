@@ -24,10 +24,24 @@
 int main() {
     debug_init();
 
-    debug_printf("Hello, world!\n");
-    debug_printf("Loading the drivers!");
+    debug_printf("\n[MAIN]: Starting Device");
+    debug_printf("\n[MAIN]: Loading the drivers");
 
     init_systems();
+
+    test_screen_draw_pixel();
+
+    sleep_ms(1000);
+
+    test_screen_draw_rect();
+
+    sleep_ms(1000);
+
+    test_screen_draw_line();
+
+    sleep_ms(100000);
+
+    deinit_systems();
 
     return 0;
 }

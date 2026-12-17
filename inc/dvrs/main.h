@@ -31,4 +31,10 @@ void init_systems();
 
 void deinit_systems();
 
+void test_screen_draw_pixel();
+
+void test_screen_draw_line();
+
+void test_screen_draw_rect();
+
 #endif                                                                                                                                                                                                                                         
