@@ -29,7 +29,7 @@ int main() {
 
     init_systems();
 
-    test_screen_draw_pixel();
+    //test_screen_draw_pixel();
 
     sleep_ms(1000);
 
@@ -37,7 +37,7 @@ int main() {
 
     sleep_ms(1000);
 
-    test_screen_draw_line();
+    //test_screen_draw_line();
 
     sleep_ms(100000);
 

@@ -18,12 +18,14 @@
 */
 
 #include <stdio.h>
-#include "pico/stdlib.h"
+#include "dvrs/sound.h"
 #include "hal/pins.h"
+#include "hal/i2s.h"
+#include "hal/debug.h"
 
-int main() {
-    setup_default_uart();
-    printf("Hello, world!\n");
-    return 0;
+void init_sound() {
+    i2s_init();
+
+    debug_printf("\n[SOUND]: Sound initialized");
 }
 

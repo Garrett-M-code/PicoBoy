@@ -49,7 +49,7 @@
 #ifndef PINS_AMPLIFIER_H
 #define PINS_AMPLIFIER_H
 
-#define AMP_LRCK    20
+#define AMP_LRCLK   20
 #define AMP_BCLK    19
 #define AMP_DIN     18
 #define AMP_GAIN    0

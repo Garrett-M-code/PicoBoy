@@ -18,8 +18,6 @@
 ;
 
 
-.pio_version 0
-
 .program i2s_tx
 .side_set 2
 
@@ -27,36 +25,20 @@
 ; Side-set pin 20: LRCLK
 ; OUT pin is DIN
 
-.wrap_target
-    ; Fetch left-channel word. LRCLK set low.
-    pull block      side 0b00
-    set x, 15       side 0b00
 
-left_bits:
-    out pins, 1     side 0b00
-    jmp x-- left_bits side 0b00
+    set x, 14 side 0b11
 
-    ; Get the right sample while LRCLK is still low.
-    pull block      side 0b00
-    set x, 15       side 0b00
+bitloop1:
+    out pins, 1 side 0b10
+    jmp x-- bitloop1 side 0b11
+    out pins, 1 side 0b11
+    set x, 14 side 0b01
 
-    ; Change LRCLK and allow one BCLK before sending right MSB
-    nop             side 0b10
-    nop             side 0b11
 
-right_bits:
-    out pins, 1     side 0b10
-    jmp x-- right_bits side 0b11
+bitloop0:
+    out pins, 1 side 0b00
+    jmp x-- bitloop0 side 0b10
+    out pins, 1 side 0b10
 
-    ; Get the next left sample while its still high
-    pull block      side 0b11
-    set x, 15       side 0b11
-
-    ; Change LRCLK, then allow one BCLK
-    nop             side 0b00
-    nop             side 0b01
-
-    ; Continue with next left sample
-    jmp wrap_target side 0b00
-
-.wrap
+public entry_point:
+    set x, 14 side 0b11

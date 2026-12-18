@@ -26,7 +26,7 @@ add_executable(picoboy
 
     ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/main.c
     ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/screen.c
-#    ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/sound.c
+    ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/sound.c
 #    ${CMAKE_CURRENT_LIST_DIR}/src/dvrs/storage.c
 
     ${CMAKE_CURRENT_LIST_DIR}/src/hal/i2s.c
@@ -61,6 +61,7 @@ target_link_libraries(picoboy PRIVATE
     hardware_dma 
     hardware_gpio
     hardware_pio
+    hardware_clocks
 )
 
 # Adding communication over USB instead of UART

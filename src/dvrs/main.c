@@ -34,6 +34,9 @@ void init_systems() {
     init_display();
     debug_printf("\n[DRIVER]: Screen Init Done");
 
+    init_sound();
+    debug_printf("\n[DRIVER]: Sound Init Done");
+
     debug_printf("\n[DRIVER]: Finished System Initialization");
 }
 
