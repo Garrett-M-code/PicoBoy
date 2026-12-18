@@ -28,10 +28,47 @@
 #ifndef I2S_H
 #define I2S_H
 
-int i2s_init();
+#define I2S_SAMPLE_RATE         48000
+#define I2S_BITS_PER_SAMPLE     16
+#define I2S_CHANNELS            2
+#define I2S_CYCLES_PER_BIT      2
 
-int i2s_send_data();
+/*
+*
+* Initializes the I2S communication via PIO.
+*
+*/
+void i2s_init();
 
-int i2s_deint();
+/*
+*
+* Sends data through DMA and a FIFO buffer to PIO.
+*
+* @param *stereo_frames     A pointer to the stero_frame data
+* @param frame_count        The number of frames to be sent via DMA
+*
+* @returns 0 for success, 1 for error.
+*
+*/
+int i2s_send_data(const uint32_t *stereo_frames, size_t frame_count);
+
+/*
+*
+* Packs 1 frame (left & right) for I2S.
+*
+* @param left           The data for the left channel
+* @param rigth          The data for the right channel
+*
+* @returns the full frame, ready to be sent
+*
+*/
+uint32_t pack_frame(int16_t left, int16_t right);
+
+/*
+*
+* Deinitializes the I2S communication protocol.
+*
+*/
+void i2s_deinit();
 
 #endif

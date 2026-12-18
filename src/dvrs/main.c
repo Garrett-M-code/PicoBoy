@@ -18,12 +18,14 @@
 */
 
 #include <stdio.h>
+#include <math.h>
 #include "dvrs/main.h"
 #include "dvrs/screen.h"
 #include "dvrs/sound.h"
 #include "dvrs/storage.h"
 #include "hal/spi.h"
 #include "hal/debug.h"
+#include "hal/i2s.h"
 
 void init_systems() {
     debug_printf("\n[DRIVER]: Starting System Initialization");
@@ -42,6 +44,7 @@ void init_systems() {
 
 void deinit_systems() {
     spi_deinitialize();
+    i2s_deinit();
     debug_printf("\n[DRIVER]: All systems are deinitialized");
 }
 
@@ -113,3 +116,25 @@ void test_screen_draw_rect() {
     debug_printf("\n");
 }
 
+void test_temp_i2s() {
+    // TODO: Delete This
+
+    static uint32_t frame_buffer[4800];
+    
+    for (size_t i = 0; i < 4800; i++) {
+        int16_t sample = (int16_t)(
+            4000.0f * sinf(
+                2.0f * 3.14159265f *
+                1000 * i / 48000
+            )
+        );
+
+        frame_buffer[i] = pack_frame(sample, sample);
+    }
+    
+        
+    i2s_send_data(frame_buffer, 4800);
+
+    debug_printf("\n[DRIVER]: I2S test done");
+
+}

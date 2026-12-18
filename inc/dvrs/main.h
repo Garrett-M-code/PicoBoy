@@ -18,23 +18,57 @@
 */
 
 #include <stdio.h>
+#include <math.h>
 #include "dvrs/screen.h"
 #include "dvrs/sound.h"
 #include "dvrs/storage.h"
 #include "hal/spi.h"
 #include "hal/debug.h"
+#include "hal/i2s.h"
 
 #ifndef MAIN_DRIVERS_H
 #define MAIN_DRIVERS_H
 
+/*
+*
+* Initializes all the major subsystems for hardware.
+*
+*/
 void init_systems();
 
+/*
+*
+* Deinitializes all the major subsystems for hardware.
+*
+*/
 void deinit_systems();
 
+/*
+*
+* Test the draw_pixel() function of the screen by make a black box.
+*
+*/
 void test_screen_draw_pixel();
 
+/*
+*
+* Tests the draw_line() function by drawing some lines.
+*
+*/
 void test_screen_draw_line();
 
+/*
+*
+* Tests the fill_rect() function by drawing an orange rectangle.
+*
+*/
 void test_screen_draw_rect();
+
+/*
+*
+* Tests some sound through I2S by outputting a sine wave.
+*
+*/
+void test_temp_i2s();
 
 #endif                                                                                                                                                                                                                                         

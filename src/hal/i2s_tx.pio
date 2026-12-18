@@ -21,24 +21,25 @@
 .program i2s_tx
 .side_set 2
 
-; Side-set pin 19: BCLK
-; Side-set pin 20: LRCLK
+; Side-set pin 0: BCLK
+; Side-set pin 1: LRCLK
 ; OUT pin is DIN
 
-
-    set x, 14 side 0b11
+.wrap_target
 
 bitloop1:
     out pins, 1 side 0b10
     jmp x-- bitloop1 side 0b11
-    out pins, 1 side 0b11
+    out pins, 1 side 0b00
     set x, 14 side 0b01
 
 
 bitloop0:
     out pins, 1 side 0b00
-    jmp x-- bitloop0 side 0b10
+    jmp x-- bitloop0 side 0b01
     out pins, 1 side 0b10
 
 public entry_point:
     set x, 14 side 0b11
+
+.wrap
