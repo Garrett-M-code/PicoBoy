@@ -1,5 +1,7 @@
 # PicoBoy
 ### A Raspberry Pi Pico based GameBoy Rebuild.
+![ ](https://img.shields.io/badge/_-Active-brightgreen?style=for-the-badge&logo=github)
+
 
 This project originally started back in Fall or 2024. I was standing in line at a store where I noticed one of those "500-in-1" consoles. My original plan was to reverse engineer one of those consoles. After a bit more research... and ~2 years... we landed here. 
 
